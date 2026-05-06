@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>F1 2026 Season Map | ArcGIS</title>
+    <link rel="stylesheet" href="https://js.arcgis.com/4.31/esri/themes/dark/main.css" />
+    <link rel="stylesheet" href="./styles.css?v=3" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Formula 1 2026 Season Map</h1>
+        <p>Interactive ArcGIS map of race locations, circuit blurbs, and recent winners.</p>
+      </div>
+      <div class="auth-actions">
+        <!-- Auth disabled for local HTTP testing. Re-enable after deploying to HTTPS (GitHub Pages, etc.) -->
+        <!-- <button id="signInButton" class="btn">Sign In</button>
+        <button id="signOutButton" class="btn btn-secondary" hidden>Sign Out</button> -->
+      </div>
+    </header>
+
+    <main>
+      <aside class="side-panel">
+        <h2>How To Use</h2>
+        <ul>
+          <li>Click any race marker to open the full race popup.</li>
+          <li>View location and circuit notes for each event.</li>
+          <li>See the past 5 winners listed by race year.</li>
+        </ul>
+        <p class="small-note">
+          Note: Sign in with ArcGIS to personalize and securely access identity-enabled map experiences.
+        </p>
+      </aside>
+      <section id="viewDiv" aria-label="F1 2026 ArcGIS map"></section>
+    </main>
+
+    <footer>
+      <span>Built with ArcGIS Maps SDK for JavaScript + ArcGIS Identity</span>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

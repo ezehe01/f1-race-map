@@ -1,0 +1,420 @@
+:root {
+  --f1-red: #e10600;
+  --f1-black: #15151e;
+  --f1-carbon: #20202a;
+  --f1-white: #f4f4f4;
+  --f1-silver: #b7b7bd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: "Titillium Web", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(225, 6, 0, 0.22), transparent 30%),
+    radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.08), transparent 40%),
+    linear-gradient(145deg, #0e0f15, #1a1d28 50%, #101117);
+  color: var(--f1-white);
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 2px solid var(--f1-red);
+  background: rgba(20, 20, 28, 0.92);
+  color: #ffffff;
+}
+
+.topbar h1 {
+  margin: 0;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+  font-size: clamp(1.2rem, 2.4vw, 2rem);
+}
+
+.topbar p {
+  margin: 0.35rem 0 0;
+  color: #e2e8f0;
+}
+
+.auth-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 1px solid var(--f1-red);
+  background: var(--f1-red);
+  color: var(--f1-white);
+  font-weight: 700;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 180ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(225, 6, 0, 0.25);
+}
+
+.btn-secondary {
+  border-color: var(--f1-silver);
+  background: transparent;
+  color: var(--f1-white);
+}
+
+main {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 0;
+}
+
+.side-panel {
+  padding: 1rem 1.2rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(13, 13, 18, 0.72);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+}
+
+.side-panel h2 {
+  margin-top: 0;
+  color: #ffffff;
+}
+
+.side-panel ul,
+.side-panel li {
+  color: #f8fafc;
+}
+
+.side-panel ul {
+  padding-left: 1rem;
+  line-height: 1.6;
+}
+
+.small-note {
+  color: #d0d7e2;
+  font-size: 0.9rem;
+}
+
+#viewDiv {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+}
+
+footer {
+  padding: 0.6rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--f1-silver);
+  font-size: 0.86rem;
+  background: rgba(14, 15, 21, 0.94);
+}
+
+.esri-view-surface--inset-outline:focus::after {
+  outline-color: var(--f1-red);
+}
+
+.f1-reset-button {
+  background: rgba(16, 19, 26, 0.94);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.f1-reset-button:hover,
+.f1-reset-button:focus {
+  background: rgba(225, 6, 0, 0.92);
+  color: #ffffff;
+}
+
+#viewDiv .esri-widget,
+#viewDiv .esri-widget--button,
+#viewDiv .esri-expand__container,
+#viewDiv .esri-expand__panel,
+#viewDiv .esri-legend,
+#viewDiv .esri-basemap-gallery,
+#viewDiv .esri-basemap-gallery__item-container,
+#viewDiv .esri-basemap-gallery__item,
+#viewDiv .esri-basemap-gallery__item-title,
+#viewDiv .esri-legend__service,
+#viewDiv .esri-legend__layer,
+#viewDiv .esri-legend__layer-caption,
+#viewDiv .esri-layer-list,
+#viewDiv .esri-layer-list__item,
+#viewDiv .esri-layer-list__item-title,
+#viewDiv .esri-zoom,
+#viewDiv .esri-zoom .esri-widget--button {
+  background: rgba(16, 19, 26, 0.94) !important;
+  color: #f8fafc !important;
+}
+
+#viewDiv .esri-expand__icon,
+#viewDiv .esri-expand__toggle-icon,
+#viewDiv .esri-legend__service-label,
+#viewDiv .esri-legend__layer-caption,
+#viewDiv .esri-basemap-gallery__item-title,
+#viewDiv .esri-layer-list__item-title,
+#viewDiv .esri-layer-list__item-label,
+#viewDiv .esri-icon,
+#viewDiv .esri-widget__heading,
+#viewDiv .esri-widget--button {
+  color: #f8fafc !important;
+}
+
+#viewDiv .esri-basemap-gallery__item,
+#viewDiv .esri-legend__layer-cell,
+#viewDiv .esri-layer-list__item,
+#viewDiv .esri-widget,
+#viewDiv .esri-widget--button {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+#viewDiv .esri-basemap-gallery__item:hover,
+#viewDiv .esri-basemap-gallery__item:focus,
+#viewDiv .esri-expand__button:hover,
+#viewDiv .esri-expand__button:focus,
+#viewDiv .esri-widget--button:hover,
+#viewDiv .esri-widget--button:focus {
+  background: rgba(225, 6, 0, 0.18) !important;
+}
+
+.esri-popup__main-container {
+  width: min(860px, 96vw);
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #10131a;
+  color: #f8fafc;
+}
+
+.esri-popup__content {
+  padding: 0;
+  margin: 0;
+}
+
+.esri-popup__header,
+.esri-popup__footer {
+  background: #10131a;
+  color: #f8fafc;
+}
+
+.esri-popup__header-title,
+.esri-popup__icon,
+.esri-popup__button,
+.esri-popup__button:hover,
+.esri-popup__button:focus,
+.esri-popup__navigation,
+.esri-popup__action-text {
+  color: #f8fafc;
+}
+
+.esri-popup__header-title {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.race-popup {
+  background: linear-gradient(180deg, rgba(11, 13, 18, 0.98), rgba(16, 18, 26, 0.96));
+  color: #f8fafc;
+}
+
+.race-popup > * {
+  width: min(100%, 780px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.race-popup__hero {
+  padding: 1rem 1rem 0.85rem;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--race-primary) 84%, #0b0d12), color-mix(in srgb, var(--race-secondary) 84%, #0b0d12)),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.4));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.race-popup__eyebrow {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.7rem;
+}
+
+.round-pill,
+.date-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.28rem 0.65rem;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.round-pill {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.date-pill {
+  background: color-mix(in srgb, var(--race-accent) 25%, transparent);
+  color: #fff9ef;
+}
+
+.race-popup__hero h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.3rem;
+  line-height: 1.1;
+}
+
+.race-popup__hero p {
+  margin: 0.6rem 0 0;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.45;
+}
+
+.race-popup__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+  gap: 0.8rem;
+  padding: 0.85rem 1rem 1rem;
+  justify-content: center;
+}
+
+.popup-panel {
+  border-radius: 0.85rem;
+  padding: 0.85rem 0.9rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.025));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.popup-panel h3 {
+  margin: 0 0 0.65rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--race-accent);
+}
+
+.detail-grid {
+  margin: 0;
+  display: grid;
+  gap: 0.8rem;
+  width: 100%;
+}
+
+.detail-grid div {
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.detail-grid div:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.detail-grid dt {
+  margin-bottom: 0.2rem;
+  color: #c7d0dc;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.detail-grid dd {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 0.96rem;
+  line-height: 1.4;
+}
+
+.winner-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.winner-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.winner-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.winner-card.is-muted {
+  opacity: 0.72;
+}
+
+.winner-year {
+  min-width: 3.8rem;
+  padding: 0.24rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--race-primary) 30%, rgba(255, 255, 255, 0.08));
+  text-align: center;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.winner-name {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  min-width: 0;
+}
+
+.winner-team {
+  color: #d8e0ec;
+  font-size: 0.79rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  main {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .side-panel {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .race-popup__grid {
+    grid-template-columns: 1fr;
+  }
+}
